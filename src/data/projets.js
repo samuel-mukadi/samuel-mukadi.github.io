@@ -1,7 +1,8 @@
-// Les 3 projets montrés dans le portfolio.
-// Une carte par projet : nom, genre de projet, l'état, une image.
+// Les 4 projets montrés dans le portfolio (le premier est la carte du dessus).
+// Une carte par projet : nom, genre de projet, l'état, une image, sa teinte (1 à 4).
 // La fiche complète (bouton fléché) : une phrase, puis le problème, pour qui, ce que ça change,
 // mon rôle et où on en est.
+// Un projet en ligne a un « lien » : son bouton fléché ouvre directement le site (pas de fiche).
 //
 // RÈGLE DE SAMUEL : ne pas exposer les projets. On reste général sur le projet (pas de
 // fonctions détaillées, pas de noms internes, pas d'outils techniques, pas de stratégie) ;
@@ -10,6 +11,24 @@
 // Pour ajouter la démo de Sangona plus tard : écrire son lien dans « demo ».
 
 export const projets = [
+  {
+    nom: 'Surprises Numériques',
+    type: 'Application web',
+    phrase:
+      'Un lien unique pour offrir une surprise à quelqu’un, puis un échange anonyme avec lui.',
+    probleme: '',
+    pourQui: 'Tout le monde, depuis un téléphone.',
+    points: [],
+    role: 'Conception et développement, de l’idée à la mise en ligne.',
+    avancement: 'En ligne.',
+    etat: 'En ligne',
+    image: '/images/surprises-numeriques.svg',
+    alt: 'Une surprise qui s’ouvre sur un téléphone, suivie d’une conversation',
+    lien: 'https://surprisesnumeriques.com',
+    teinte: 4,
+    demo: null,
+    bientot: null,
+  },
   {
     nom: 'Sangona',
     type: 'Réseau social',
@@ -25,7 +44,8 @@ export const projets = [
       'Pensé pour un petit téléphone et une connexion lente.',
     ],
     role:
-      "Idée, vision et conception : j'ai défini le concept, les parcours des utilisateurs, les écrans et le plan de travail. Je pilote la construction avec mon équipe d'IA et je valide chaque étape.",
+      "Idée, vision et conception : j'ai défini le concept, les parcours des utilisateurs, les écrans et le plan de travail. Je le développe grâce à l'IA et je valide chaque étape.",
+    teinte: 1,
     avancement: 'La vision est validée. Un premier prototype est en préparation.',
     etat: 'Prototype en préparation',
     image: '/images/sangona.svg',
@@ -51,6 +71,7 @@ export const projets = [
     etat: 'En conception',
     image: '/images/dop-idara.svg',
     alt: "Un tableau de bord de gestion avec des chiffres et un graphique",
+    teinte: 2,
     demo: null,
     bientot: null,
   },
@@ -68,7 +89,8 @@ export const projets = [
       'Un guide accompagne le joueur pas à pas.',
     ],
     role:
-      "Idée et direction du projet : je fixe la vision et je valide chaque étape. Je coordonne l'équipe d'IA qui le construit et le vérifie.",
+      "Idée et direction du projet : je fixe la vision et je valide chaque étape. Je le développe grâce à l'IA et je teste chaque étape.",
+    teinte: 3,
     avancement: 'En développement : les premières briques sont en test.',
     etat: 'En développement',
     image: '/images/devrs.svg',

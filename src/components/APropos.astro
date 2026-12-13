@@ -1,5 +1,5 @@
 ---
-// « Qui suis-je ? » : mon histoire, le grand carré avec ma photo, mon équipe
+// « Qui suis-je ? » : mon histoire, le grand carré avec ma photo, ce que je fais
 // et ma méthode de travail.
 const etapes = [
   {
@@ -12,11 +12,11 @@ const etapes = [
   },
   {
     titre: 'Construire',
-    texte: 'Claude, mon développeur IA, construit sur mes instructions.',
+    texte: "Je développe le produit, avec l'IA pour aller plus vite.",
   },
   {
     titre: 'Vérifier',
-    texte: 'Codex contrôle chaque travail. Je valide moi-même avant de passer à la suite.',
+    texte: 'Je teste chaque étape et je la valide moi-même avant de passer à la suite.',
   },
 ];
 ---
@@ -30,15 +30,13 @@ const etapes = [
           Des idées de chez nous, <span class="italique accent">transformées en produits</span>
         </h2>
         <p>
-          Je suis développeur, orchestrateur d'agents IA et chef de projet digital.
-          Je pars d'un vrai problème que l'on vit en
+          Je suis développeur. Je pars d'un vrai problème que l'on vit en
           RDC et je le transforme en produit numérique : l'idée, les écrans, les
           règles et le plan de travail.
         </p>
         <p>
-          Je ne code pas seul. J'orchestre une équipe d'IA : je décide, je transmets mon
-          intention par de bons prompts à Claude qui construit, et Codex vérifie. Chaque
-          étape passe par moi avant d'avancer.
+          Je développe des sites web et des solutions grâce à l'IA : elle m'aide à
+          construire plus vite, et chaque étape passe par moi avant d'avancer.
         </p>
         <p>
           Je maîtrise HTML, CSS et JavaScript. J'apprends maintenant Node.js, React,
@@ -72,19 +70,19 @@ const etapes = [
         </div>
 
         <figure class="equipe">
-          <figcaption class="equipe-titre">Mon équipe</figcaption>
+          <figcaption class="equipe-titre">Ce que je fais</figcaption>
           <ol>
             <li>
-              <span class="pastille pastille--rouge" aria-hidden="true">SM</span>
-              <span><strong>Samuel</strong> Décide et valide</span>
+              <span class="pastille pastille--rouge" aria-hidden="true">&lt;/&gt;</span>
+              <span><strong>Sites web</strong> Clairs, adaptés au téléphone</span>
             </li>
             <li>
-              <span class="pastille" aria-hidden="true">C</span>
-              <span><strong>Claude</strong> Construit</span>
+              <span class="pastille" aria-hidden="true">App</span>
+              <span><strong>Solutions</strong> En ligne et sécurisées</span>
             </li>
             <li>
-              <span class="pastille" aria-hidden="true">Cx</span>
-              <span><strong>Codex</strong> Vérifie</span>
+              <span class="pastille" aria-hidden="true">IA</span>
+              <span><strong>Grâce à l'IA</strong> Pour aller plus vite</span>
             </li>
           </ol>
         </figure>
@@ -203,7 +201,7 @@ const etapes = [
     color: var(--or);
   }
 
-  /* Carte « Mon équipe », posée de travers sur le bas du carré */
+  /* Carte « Ce que je fais », posée de travers sur le bas du carré */
 
   .equipe {
     position: relative;
@@ -246,7 +244,7 @@ const etapes = [
     list-style: none;
   }
 
-  /* Le trait qui relie les trois membres */
+  /* Le trait qui relie les trois lignes */
   .equipe ol::before {
     content: "";
     position: absolute;

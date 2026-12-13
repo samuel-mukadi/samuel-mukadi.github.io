@@ -1,6 +1,6 @@
 # Samuel Mukadi — portfolio
 
-Le site de présentation de **Samuel Mukadi**, développeur, chef de projet digital et orchestrateur d'IA.
+Le site de présentation de **Samuel Mukadi**, développeur : je développe des sites web et des solutions grâce à l'IA.
 
 Il sera publié à l'adresse **https://samuel-mukadi.github.io** (GitHub Pages, avec le https).
 
@@ -9,13 +9,14 @@ Il sera publié à l'adresse **https://samuel-mukadi.github.io** (GitHub Pages, 
 Une seule page, pensée d'abord pour le téléphone :
 
 - **Haut de page** : qui je suis, en une phrase, trois chiffres vrais, mes boutons de contact
-  et le **paquet de cartes de mes projets** (Sangona, DOP Idara, DeVrs). La carte du dessus part
+  et le **paquet de cartes de mes projets** (Surprises Numériques, Sangona, DOP Idara, DeVrs). La carte du dessus part
   sur le côté avec les flèches, en la faisant glisser du doigt, ou toute seule toutes les 6 secondes.
-  Le bouton fléché d'une carte ouvre sa fiche complète.
+  Le bouton fléché d'une carte ouvre sa fiche complète ; pour un projet en ligne (champ `lien`),
+  il ouvre directement le site (Surprises Numériques → https://surprisesnumeriques.com).
 - **Ruban rouge** : mes compétences et ma méthode, qui glissent quand on fait défiler la page.
-- **Qui suis-je ?** : mon histoire, ma photo dans le grand carré, mon équipe
-  (je décide, Claude construit, Codex vérifie) et ma méthode en 4 étapes.
-- **Compétences** : gestion de projet et conception, orchestration d'IA, Git et GitHub,
+- **Qui suis-je ?** : mon histoire, ma photo dans le grand carré, ce que je fais
+  (sites web, solutions, grâce à l'IA) et ma méthode en 4 étapes.
+- **Compétences** : gestion de projet et conception, développer grâce à l'IA, Git et GitHub,
   développement web (HTML, CSS, JavaScript) et, en apprentissage, Node.js, React, TypeScript,
   Astro, l'écosystème JavaScript et Python.
 - **Avis** (« Ce qu'ils pensent de moi ») : seulement des avis vrais. Avec Firebase réglé,

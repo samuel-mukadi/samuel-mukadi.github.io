@@ -1,7 +1,7 @@
 ---
 // Une carte du paquet de projets : un grand carré en dégradé,
 // l'image du projet dans une fenêtre, le genre de projet, le nom
-// et un bouton pour ouvrir la fiche complète.
+// et un bouton pour ouvrir la fiche complète (ou le site, si le projet est en ligne).
 interface Props {
   numero: number;
   total: number;
@@ -10,13 +10,16 @@ interface Props {
   etat: string;
   image: string;
   alt: string;
+  teinte?: number;
+  lien?: string | null;
 }
 
-const { numero, total, nom, type, etat, image, alt } = Astro.props;
+const { numero, total, nom, type, etat, image, alt, teinte = numero, lien = null } = Astro.props;
+const fleche = 'M7 17 17 7M8 7h9v9';
 ---
 
 <article
-  class={`carte teinte-${numero}`}
+  class={`carte teinte-${teinte}`}
   data-carte
   aria-roledescription="diapositive"
   aria-label={`${numero} sur ${total} : ${nom}`}
@@ -34,11 +37,19 @@ const { numero, total, nom, type, etat, image, alt } = Astro.props;
       <p class="type">{type}</p>
       <h3>{nom}</h3>
     </div>
-    <button class="detail" type="button" data-ouvrir={`fiche-${numero}`} aria-label={`Voir le détail de ${nom}`}>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M7 17 17 7M8 7h9v9" />
-      </svg>
-    </button>
+    {lien ? (
+      <a class="detail" href={lien} target="_blank" rel="noopener" draggable="false" aria-label={`Ouvrir ${nom} (nouvel onglet)`}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d={fleche} />
+        </svg>
+      </a>
+    ) : (
+      <button class="detail" type="button" data-ouvrir={`fiche-${numero}`} aria-label={`Voir le détail de ${nom}`}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d={fleche} />
+        </svg>
+      </button>
+    )}
   </div>
 </article>
 
@@ -63,7 +74,7 @@ const { numero, total, nom, type, etat, image, alt } = Astro.props;
     }
   }
 
-  /* Trois dégradés, un par projet, tous dans la palette du site */
+  /* Quatre dégradés, un par projet, tous dans la palette du site */
   .teinte-1 {
     background:
       radial-gradient(circle at 88% 0%, rgba(229, 57, 53, 0.65) 0, transparent 52%),
@@ -81,6 +92,13 @@ const { numero, total, nom, type, etat, image, alt } = Astro.props;
       radial-gradient(circle at 92% 8%, rgba(198, 40, 40, 0.5) 0, transparent 46%),
       radial-gradient(circle at 0% 100%, rgba(245, 184, 65, 0.22) 0, transparent 40%),
       linear-gradient(160deg, var(--nuit-2) 0%, var(--nuit) 100%);
+  }
+
+  .teinte-4 {
+    background:
+      radial-gradient(circle at 10% 4%, rgba(245, 184, 65, 0.5) 0, transparent 46%),
+      radial-gradient(circle at 100% 100%, rgba(229, 57, 53, 0.42) 0, transparent 48%),
+      linear-gradient(160deg, #2A1712 0%, var(--nuit-2) 55%, var(--nuit) 100%);
   }
 
   /* La fenêtre, comme un navigateur, avec l'image du projet */

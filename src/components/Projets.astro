@@ -2,7 +2,7 @@
 // Mes projets : un paquet de cartes posées l'une sur l'autre.
 // La carte du dessus part sur le côté et passe derrière : avec les flèches,
 // en la faisant glisser du doigt, ou toute seule toutes les 6 secondes.
-// Le bouton fléché d'une carte ouvre sa fiche complète.
+// Le bouton fléché d'une carte ouvre sa fiche complète, ou le site si le projet est en ligne.
 import CarteProjet from './CarteProjet.astro';
 import { projets } from '../data/projets.js';
 import { contact } from '../data/contact.js';
@@ -30,6 +30,8 @@ const lienWhatsApp = (nom: string) =>
         etat={p.etat}
         image={p.image}
         alt={p.alt}
+        teinte={p.teinte}
+        lien={p.lien}
       />
     ))}
   </div>
@@ -64,7 +66,7 @@ const lienWhatsApp = (nom: string) =>
 
   <p class="visuellement-cache" aria-live="polite" data-annonce></p>
 
-  {projets.map((p, i) => (
+  {projets.map((p, i) => !p.lien && (
     <dialog id={`fiche-${i + 1}`} class="fiche" aria-labelledby={`fiche-titre-${i + 1}`}>
       <div class="fiche-image">
         <img src={p.image} alt={p.alt} width="640" height="400" loading="lazy" decoding="async" />
@@ -164,7 +166,7 @@ const lienWhatsApp = (nom: string) =>
         carte.inert = rang !== 0; // seules la carte du dessus et ses boutons sont utilisables
       });
       compteur.textContent = `${deux(ordre[0] + 1)} / ${deux(total)}`;
-      if (avaitLeFocus) dessus().querySelector<HTMLElement>('[data-ouvrir]')?.focus({ preventScroll: true });
+      if (avaitLeFocus) dessus().querySelector<HTMLElement>('.detail')?.focus({ preventScroll: true });
     }
 
     function annoncer() {

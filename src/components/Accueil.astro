@@ -7,12 +7,7 @@ import { contact } from '../data/contact.js';
 
 // Les mots du titre montent un par un : on les découpe ici.
 const nom = ['Samuel', 'Mukadi'];
-const role = [
-  { mot: 'Développeur' },
-  { mot: '&', classe: 'et' },
-  { mot: 'orchestrateur', classe: 'italique accent' },
-  { mot: "d'IA", classe: 'italique accent' },
-];
+const role = [{ mot: 'Développeur', classe: 'italique accent' }];
 ---
 
 <section id="accueil" class="accueil" aria-labelledby="titre-accueil">
@@ -37,13 +32,12 @@ const role = [
       </p>
 
       <p class="phrase apparait d3">
-        Je conçois des produits numériques pour la RDC et j'orchestre une équipe
-        d'IA pour les construire.
+        Je développe des sites web et des solutions grâce à l'IA, pour la RDC.
       </p>
 
       <ul class="pastilles apparait d4">
         <li><strong>{projets.length}</strong> projets</li>
-        <li><strong>2</strong> IA dans l'équipe</li>
+        <li><strong>{projets.filter((p) => p.lien).length}</strong> en ligne</li>
         <li>Pour la <strong>RDC</strong></li>
       </ul>
 
@@ -144,10 +138,6 @@ const role = [
 
   .role .italique {
     font-weight: 500;
-  }
-
-  .et {
-    color: var(--gris);
   }
 
   .phrase {

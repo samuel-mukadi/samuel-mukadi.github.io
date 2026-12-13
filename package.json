@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio de Samuel Mukadi, chef de projet digital et orchestrateur d'IA.",
+  "description": "Portfolio de Samuel Mukadi, développeur.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
