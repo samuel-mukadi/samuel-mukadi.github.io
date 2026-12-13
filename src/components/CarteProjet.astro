@@ -16,6 +16,8 @@ interface Props {
 
 const { numero, total, nom, type, etat, image, alt, teinte = numero, lien = null } = Astro.props;
 const fleche = 'M7 17 17 7M8 7h9v9';
+// Un nom long (ex. « Surprises Numériques ») s'écrit plus petit, pour laisser voir l'image et les mentions.
+const nomLong = nom.length > 14;
 ---
 
 <article
@@ -35,7 +37,7 @@ const fleche = 'M7 17 17 7M8 7h9v9';
   <div class="bas">
     <div>
       <p class="type">{type}</p>
-      <h3>{nom}</h3>
+      <h3 class:list={[{ long: nomLong }]}>{nom}</h3>
     </div>
     {lien ? (
       <a class="detail" href={lien} target="_blank" rel="noopener" draggable="false" aria-label={`Ouvrir ${nom} (nouvel onglet)`}>
@@ -162,6 +164,7 @@ const fleche = 'M7 17 17 7M8 7h9v9';
 
   img {
     width: 100%;
+    height: auto; /* sinon l'attribut height="400" l'emporte et l'image est rognée (zoomée) */
     aspect-ratio: 16 / 10;
     object-fit: cover;
     pointer-events: none;
@@ -205,6 +208,11 @@ const fleche = 'M7 17 17 7M8 7h9v9';
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.03em;
+  }
+
+  h3.long {
+    font-size: clamp(1.35rem, 5.2vw, 1.9rem);
+    line-height: 1.04;
   }
 
   .detail {
