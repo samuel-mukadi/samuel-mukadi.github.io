@@ -17,7 +17,7 @@ Une seule page, pensée d'abord pour le téléphone :
 - **Qui suis-je ?** : mon histoire, ma photo dans le grand carré, ce que je fais
   (sites web, solutions, grâce à l'IA) et ma méthode en 4 étapes.
 - **Compétences** : gestion de projet et conception, développer grâce à l'IA, Git et GitHub,
-  mise en ligne de sites, développement web (HTML, CSS), bureautique et, en apprentissage, JavaScript, Node.js, React, TypeScript,
+  mise en ligne de sites, développement web (HTML, CSS), bureautique et Canva, et, en apprentissage, JavaScript, Node.js, React, TypeScript,
   Astro, l'écosystème JavaScript et Python.
 - **Avis** (« Ce qu'ils pensent de moi ») : seulement des avis vrais. Avec Firebase réglé,
   la personne remplit un petit formulaire ; son avis arrive **en attente** et ne s'affiche qu'après
