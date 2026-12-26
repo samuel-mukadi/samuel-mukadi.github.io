@@ -1,39 +1,56 @@
 ---
-// Mes 7 compétences (fond sombre). La dernière est affichée « en apprentissage ».
+// Mes 7 compétences (fond sombre), en carrousel : la carte du milieu est en grand et en rouge,
+// les autres sont plus petites sur les côtés. On glisse du doigt ou à la souris, on touche un nom,
+// une carte, une flèche, ou on utilise les flèches du clavier.
+// « court » = le nom dans la ligne au-dessus. La dernière est affichée « en apprentissage ».
 const competences = [
   {
+    court: 'Projet',
     titre: 'Gestion de projet et conception',
-    texte: 'Vision du produit, parcours des utilisateurs, maquettes, feuille de route.',
+    texte: 'Je pars de l’idée et je prépare tout le chemin.',
+    points: ['Vision du produit', 'Parcours des utilisateurs', 'Maquettes', 'Feuille de route'],
     icone: 'plan',
   },
   {
+    court: 'IA',
     titre: "Développer grâce à l'IA",
-    texte: "Construire plus vite avec l'IA, en gardant la main : je relis, je teste et je valide.",
+    texte: "Construire plus vite avec l'IA, en gardant la main.",
+    points: ['Je relis', 'Je teste', 'Je valide chaque étape'],
     icone: 'ia',
   },
   {
+    court: 'GitHub',
     titre: 'Git et GitHub',
-    texte: 'Dépôts, branches, demandes de fusion et revues avant chaque validation.',
+    texte: 'Chaque changement est suivi et vérifié.',
+    points: ['Dépôts', 'Branches', 'Demandes de fusion', 'Revues avant chaque validation'],
     icone: 'git',
   },
   {
+    court: 'Mise en ligne',
     titre: 'Mise en ligne de sites',
-    texte: 'Hébergement, nom de domaine, https et mises à jour : je connais les étapes pour déployer un site.',
+    texte: 'Je connais les étapes pour déployer un site.',
+    points: ['Hébergement', 'Nom de domaine', 'Site sécurisé en https', 'Mises à jour'],
     icone: 'ligne',
   },
   {
+    court: 'Web',
     titre: 'Développement web',
-    texte: 'HTML et CSS : des pages claires, adaptées au téléphone.',
+    texte: 'Des pages claires, adaptées au téléphone.',
+    points: ['HTML', 'CSS'],
     icone: 'web',
   },
   {
+    court: 'Bureautique',
     titre: 'Bureautique et Canva',
-    texte: 'Word et Canva, que je maîtrise bien, et les bases d’Excel : documents soignés, visuels pour mes projets, tableaux et calculs simples.',
+    texte: 'Word et Canva, que je maîtrise bien, et les bases d’Excel.',
+    points: ['Documents soignés', 'Visuels pour mes projets', 'Tableaux et calculs simples'],
     icone: 'bureau',
   },
   {
-    titre: "JavaScript, son écosystème et Python",
-    texte: 'JavaScript d’abord, puis Node.js, React, TypeScript, Astro, ainsi que Python.',
+    court: 'J’apprends',
+    titre: 'JavaScript, son écosystème et Python',
+    texte: 'JavaScript d’abord, puis le reste.',
+    points: ['JavaScript', 'Node.js et React', 'TypeScript et Astro', 'Python'],
     icone: 'apprendre',
     apprentissage: true,
   },
@@ -48,16 +65,18 @@ const competences = [
         Ce que <span class="italique accent">j'apporte</span> à un projet
       </h2>
     </div>
+  </div>
 
-    <ul class="cartes">
-      {competences.map((c, i) => (
-        <li class={`carte surgit s${i % 4}`}>
-          <div class="haut">
-            <span class="numero">{String(i + 1).padStart(2, '0')}</span>
-            {c.apprentissage && <span class="badge">En apprentissage</span>}
-          </div>
-          <h3>{c.titre}</h3>
-          <p>{c.texte}</p>
+  <div class="noms" data-noms role="group" aria-label="Choisir une compétence">
+    {competences.map((c, i) => (
+      <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{c.court}</button>
+    ))}
+  </div>
+
+  <ul class="rail" data-rail tabindex="0" aria-label="Mes compétences, à faire glisser">
+    {competences.map((c, i) => (
+      <li class:list={['carte', { active: i === 0 }]}>
+        <div class="haut">
           <span class="icone" aria-hidden="true">
             {c.icone === 'plan' && (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -105,93 +124,267 @@ const competences = [
               </svg>
             )}
           </span>
-        </li>
-      ))}
-    </ul>
+          {c.apprentissage && <span class="badge">En apprentissage</span>}
+          <span class="numero" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        </div>
+        <h3>{c.titre}</h3>
+        <p>{c.texte}</p>
+        <ul class="points">
+          {c.points.map((point) => (
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                {/* une coche pour ce que je sais faire, une flèche pour ce que j'apprends */}
+                <path d={c.apprentissage ? 'M5 12h13M13 7l5 5-5 5' : 'm5 12.5 4.5 4.5L19 7.5'} />
+              </svg>
+              {point}
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+
+  <div class="commandes">
+    <button class="fleche" type="button" data-avant aria-label="Compétence précédente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M11 6l-6 6 6 6" />
+      </svg>
+    </button>
+    <span class="compteur" data-rang>01 / {String(competences.length).padStart(2, '0')}</span>
+    <button class="fleche" type="button" data-apres aria-label="Compétence suivante">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </button>
   </div>
 </section>
 
+<script>
+  // Le carrousel des compétences : la carte la plus proche du milieu passe en grand.
+  const section = document.querySelector<HTMLElement>('#competences');
+  const rail = section?.querySelector<HTMLElement>('[data-rail]');
+
+  if (section && rail) {
+    const cartes = [...rail.children] as HTMLElement[];
+    const ligne = section.querySelector<HTMLElement>('[data-noms]')!;
+    const noms = [...ligne.querySelectorAll<HTMLButtonElement>('button')];
+    const rang = section.querySelector<HTMLElement>('[data-rang]')!;
+    const avant = section.querySelector<HTMLButtonElement>('[data-avant]')!;
+    const apres = section.querySelector<HTMLButtonElement>('[data-apres]')!;
+    const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const deux = (n: number) => String(n).padStart(2, '0');
+    const borne = (i: number) => Math.max(0, Math.min(cartes.length - 1, i));
+
+    let ici = -1;
+    let trame = 0;
+
+    const milieu = (c: HTMLElement) => c.offsetLeft + c.offsetWidth / 2;
+
+    function aller(i: number, doux = true) {
+      rail!.scrollTo({
+        left: milieu(cartes[borne(i)]) - rail!.clientWidth / 2,
+        behavior: doux && !calme ? 'smooth' : 'instant',
+      });
+    }
+
+    function mesurer() {
+      trame = 0;
+      const centre = rail!.scrollLeft + rail!.clientWidth / 2;
+      let proche = 0;
+      let ecart = Infinity;
+      cartes.forEach((c, i) => {
+        const d = Math.abs(milieu(c) - centre);
+        if (d < ecart) {
+          ecart = d;
+          proche = i;
+        }
+        c.style.setProperty('--d', Math.min(1, d / c.offsetWidth).toFixed(3));
+      });
+      if (proche === ici) return;
+      ici = proche;
+      cartes.forEach((c, i) => c.classList.toggle('active', i === ici));
+      noms.forEach((n, i) => n.setAttribute('aria-pressed', String(i === ici)));
+      const nom = noms[ici];
+      ligne.scrollTo({
+        left: nom.offsetLeft + nom.offsetWidth / 2 - ligne.clientWidth / 2,
+        behavior: calme ? 'instant' : 'smooth',
+      });
+      rang.textContent = `${deux(ici + 1)} / ${deux(cartes.length)}`;
+      avant.disabled = ici === 0;
+      apres.disabled = ici === cartes.length - 1;
+    }
+
+    rail.addEventListener('scroll', () => { trame ||= requestAnimationFrame(mesurer); }, { passive: true });
+    window.addEventListener('resize', () => aller(ici, false));
+    noms.forEach((n, i) => n.addEventListener('click', () => aller(i)));
+    avant.addEventListener('click', () => aller(ici - 1));
+    apres.addEventListener('click', () => aller(ici + 1));
+    rail.addEventListener('keydown', (e) => {
+      const pas = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!pas) return;
+      e.preventDefault();
+      aller(ici + pas);
+    });
+
+    // À la souris : on tire le rail, ou on clique sur une carte de côté.
+    let depart: number | null = null;
+    let origine = 0;
+    let carteDepart = 0;
+    let tire = false;
+    rail.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      depart = e.clientX;
+      origine = rail.scrollLeft;
+      carteDepart = ici;
+      tire = false;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (depart === null) return;
+      const dx = e.clientX - depart;
+      if (!tire && Math.abs(dx) < 6) return;
+      tire = true;
+      rail.classList.add('tire');
+      rail.scrollLeft = origine - dx;
+    });
+    const lacher = (e: PointerEvent) => {
+      if (depart === null) return;
+      const dx = e.clientX - depart;
+      depart = null;
+      if (!tire) return;
+      const cible = ici !== carteDepart ? ici : Math.abs(dx) > 50 ? carteDepart - Math.sign(dx) : carteDepart;
+      aller(cible);
+      window.setTimeout(() => rail.classList.remove('tire'), calme ? 0 : 450);
+    };
+    window.addEventListener('pointerup', lacher);
+    window.addEventListener('pointercancel', lacher);
+    cartes.forEach((c, i) => c.addEventListener('click', () => {
+      if (!tire && i !== ici) aller(i);
+      tire = false;
+    }));
+
+    mesurer();
+  }
+</script>
+
 <style>
   .section--nuit {
+    overflow-x: clip;
     background:
       radial-gradient(50% 40% at 100% 0%, rgba(198, 40, 40, 0.22) 0, transparent 70%),
       var(--nuit);
   }
 
-  .cartes {
-    display: grid;
-    gap: 14px;
-    margin: 40px 0 0;
+  /* La ligne des noms : elle suit la carte du milieu (seulement si JavaScript marche) */
+  .noms {
+    display: none;
+  }
+
+  :global(.js) .noms {
+    position: relative;
+    display: flex;
+    gap: 28px;
+    max-width: var(--largeur);
+    margin: 28px auto 0;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .noms::-webkit-scrollbar,
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .noms button {
+    flex: none;
+    min-height: 48px;
     padding: 0;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--texte-clair);
+    font: 600 1.05rem/1 var(--police);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .noms button:hover {
+    color: #fff;
+  }
+
+  .noms [aria-pressed='true'] {
+    border-color: var(--rouge-doux);
+    color: #fff;
+  }
+
+  .rail {
+    --l: min(80vw, 360px);
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    margin: 0;
+    padding: 22px calc(50% - var(--l) / 2) 64px;
+    overflow: auto hidden;
     list-style: none;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
 
-  /* 7 cartes : la dernière prend toute la largeur sur 2 colonnes,
-     puis 3 en haut et 2 rangées de 2 plus larges en bas sur grand écran */
-  @media (min-width: 600px) {
-    .cartes {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .carte:last-child {
-      grid-column: 1 / -1;
-    }
+  .rail:focus-visible {
+    outline: none;
   }
 
-  @media (min-width: 1000px) {
-    .cartes {
-      grid-template-columns: repeat(6, 1fr);
-    }
-
-    .carte {
-      grid-column: span 2;
-    }
-
-    .carte:nth-child(n + 4) {
-      grid-column: span 3;
-    }
+  .rail:focus-visible .active {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
   }
 
   .carte {
     display: flex;
+    flex: 0 0 var(--l);
     flex-direction: column;
-    min-height: 280px;
-    padding: 22px;
+    min-height: 400px;
+    padding: 26px 24px 28px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 22px;
-    background: rgba(255, 255, 255, 0.04);
-    transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.4s var(--courbe);
+    border-radius: 24px;
+    background: var(--nuit-2);
+    color: var(--texte-clair);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
   }
 
-  .carte:hover {
-    border-color: rgba(255, 138, 128, 0.5);
-    background: rgba(255, 255, 255, 0.07);
+  :global(.js) .carte {
+    transform: scale(calc(1 - 0.13 * var(--d, 1)));
+    cursor: pointer;
+  }
+
+  :global(.js) .carte.active {
+    position: relative;
+    z-index: 1;
+    border-color: transparent;
+    background: linear-gradient(165deg, var(--rouge) 0%, var(--rouge-fonce) 100%);
+    box-shadow: 0 26px 50px -22px rgba(198, 40, 40, 0.75);
+    color: #fff;
+    cursor: grab;
+  }
+
+  .rail.tire {
+    scroll-snap-type: none;
+    user-select: none;
+  }
+
+  .rail.tire .carte {
+    cursor: grabbing;
   }
 
   .haut {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 28px;
-  }
-
-  .numero {
-    color: var(--rouge-doux);
-    font-family: var(--police-mono);
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-  }
-
-  h3 {
-    font-size: 1.25rem;
-    letter-spacing: -0.02em;
-  }
-
-  .carte p {
-    margin: 0 0 24px;
-    line-height: 1.5;
+    gap: 12px;
+    margin-bottom: 24px;
   }
 
   .icone {
@@ -199,15 +392,24 @@ const competences = [
     place-items: center;
     width: 52px;
     height: 52px;
-    margin-top: auto;
     border-radius: 16px;
     background: rgba(255, 138, 128, 0.12);
     color: var(--rouge-doux);
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   .icone svg {
     width: 28px;
     height: 28px;
+  }
+
+  .numero {
+    margin-left: auto;
+    color: var(--rouge-doux);
+    font-family: var(--police-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
   }
 
   .badge {
@@ -217,5 +419,131 @@ const competences = [
     color: var(--or);
     font-size: 0.8rem;
     font-weight: 700;
+  }
+
+  :global(.js) .active .icone {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+  }
+
+  :global(.js) .active .numero {
+    color: #fff;
+  }
+
+  :global(.js) .active .badge {
+    background: var(--or);
+    color: var(--nuit);
+  }
+
+  h3 {
+    margin-bottom: 10px;
+    font-size: 1.6rem;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+
+  .carte > p {
+    margin: 0 0 22px;
+    line-height: 1.45;
+  }
+
+  .points {
+    display: grid;
+    gap: 12px;
+    margin: auto 0 0;
+    padding: 20px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    list-style: none;
+  }
+
+  .points li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1.3;
+  }
+
+  .points svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--rouge-doux);
+  }
+
+  :global(.js) .active .points svg {
+    color: #fff;
+  }
+
+  .commandes {
+    display: none;
+  }
+
+  :global(.js) .commandes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: -30px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .fleche {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.3s var(--courbe), color 0.3s var(--courbe), opacity 0.3s ease;
+  }
+
+  .fleche:hover:not(:disabled) {
+    background: #fff;
+    color: var(--nuit);
+  }
+
+  .fleche:active:not(:disabled) {
+    background: var(--or);
+    color: var(--nuit);
+  }
+
+  .fleche:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .fleche:focus-visible,
+  .noms button:focus-visible {
+    outline-color: #fff;
+  }
+
+  .fleche svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .compteur {
+    min-width: 76px;
+    color: #fff;
+    font-family: var(--police-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+  }
+
+  @media (min-width: 900px) {
+    :global(.js) .noms {
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+
+    .rail {
+      --l: 380px;
+    }
   }
 </style>
