@@ -1,6 +1,6 @@
 # Samuel Mukadi — portfolio
 
-Le site de présentation de **Samuel Mukadi**, développeur : je développe des sites web et des solutions grâce à l'IA.
+Le site de présentation de **Samuel Mukadi**, concepteur logiciel & IA agentique : je développe des sites web et des solutions grâce à l'IA.
 
 Il sera publié à l'adresse **https://samuel-mukadi.github.io** (GitHub Pages, avec le https).
 

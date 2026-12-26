@@ -7,7 +7,14 @@ import { contact } from '../data/contact.js';
 
 // Les mots du titre montent un par un : on les découpe ici.
 const nom = ['Samuel', 'Mukadi'];
-const role = [{ mot: 'Développeur', classe: 'italique accent' }];
+const role = [
+  { mot: 'Concepteur' },
+  { mot: 'logiciel' },
+  { saut: true },
+  { mot: '&', classe: 'italique accent' },
+  { mot: 'IA', classe: 'italique accent' },
+  { mot: 'agentique', classe: 'italique accent' },
+];
 ---
 
 <section id="accueil" class="accueil" aria-labelledby="titre-accueil">
@@ -25,9 +32,11 @@ const role = [{ mot: 'Développeur', classe: 'italique accent' }];
 
       <p class="role">
         {role.map((m, i) => (
-          <>
-            <span class={`mot r${i + 2}`}><span class={m.classe}>{m.mot}</span></span>{' '}
-          </>
+          m.saut ? <br /> : (
+            <>
+              <span class={`mot r${i + 2}`}><span class={m.classe}>{m.mot}</span></span>{' '}
+            </>
+          )
         ))}
       </p>
 
