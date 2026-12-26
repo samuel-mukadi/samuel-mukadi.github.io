@@ -1,7 +1,8 @@
 ---
 // Le rond vert WhatsApp, toujours en bas à droite de l'écran.
 // Il apparaît quand on a quitté le haut de page (qui a déjà son bouton WhatsApp)
-// et se cache en bas de page (qui a son grand rond doré « Écrire sur WhatsApp »).
+// et se cache en bas de page (qui a son grand rond doré « Écrire sur WhatsApp »),
+// ainsi que devant le carrousel des compétences et le formulaire, pour ne rien couvrir.
 import { contact } from '../data/contact.js';
 ---
 
@@ -14,7 +15,7 @@ import { contact } from '../data/contact.js';
 
 <script>
   const flottant = document.querySelector<HTMLElement>('[data-flottant]');
-  const zones = [document.getElementById('accueil'), document.querySelector('footer')]
+  const zones = [document.getElementById('accueil'), document.querySelector('#competences [data-rail]'), document.querySelector('[data-contact]'), document.querySelector('footer')]
     .filter((z): z is HTMLElement => z !== null);
 
   if (flottant && zones.length && 'IntersectionObserver' in window) {
