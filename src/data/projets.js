@@ -1,4 +1,4 @@
-// Les 4 projets montrés dans le portfolio (le premier est la carte du dessus).
+// Les 5 projets montrés dans le portfolio (le premier est la carte du dessus).
 // Une carte par projet : nom, genre de projet, l'état, une image, sa teinte (1 à 4).
 // La fiche complète (bouton fléché) : une phrase, puis le problème, pour qui, ce que ça change,
 // mon rôle et où on en est.
@@ -31,27 +31,50 @@ export const projets = [
   },
   {
     nom: 'Sangona',
-    type: 'Réseau social',
+    type: 'Plateforme d’exposition',
     phrase:
-      "Un réseau social où chaque cercle (une promo, un club, une association) garde son journal : ce que le groupe crée et vit reste, page après page.",
+      'Une plateforme où vendeurs et créateurs exposent leur travail en grand, et où le public vient le découvrir.',
     probleme:
-      'Dans les groupes en ligne, les échanges défilent puis se perdent : un groupe n’a pas de mémoire, et chacun reste dans son coin.',
-    pourQui:
-      'Les jeunes et les étudiants de la RDC, et les groupes organisés : promos, clubs, associations.',
+      'Sur les réseaux, une publication passe et s’oublie vite. Et un site tout seul, personne ne le trouve.',
+    pourQui: 'Les vendeurs, les marques, les créateurs, et le public qui aime découvrir.',
     points: [
-      'Un groupe garde la trace de ce qu’il crée et vit.',
-      'La vie sociale, la vie de groupe et la vie professionnelle réunies au même endroit.',
-      'Pensé pour un petit téléphone et une connexion lente.',
+      'Montrer ses produits et ses créations en grand, avec de belles images.',
+      'Réunir au même endroit ceux qui exposent et ceux qui découvrent.',
+      'Facile à utiliser, sur téléphone comme sur ordinateur.',
     ],
     role:
-      "Idée, vision et conception : j'ai défini le concept, les parcours des utilisateurs, les écrans et le plan de travail. Je le développe grâce à l'IA et je valide chaque étape.",
+      "Idée, vision et conception : j'ai défini le concept, les parcours des utilisateurs, les écrans et les règles. Je le développe grâce à l'IA et je valide chaque étape.",
     teinte: 1,
-    avancement: 'La vision est validée. Un premier prototype est en préparation.',
-    etat: 'Prototype en préparation',
-    image: '/images/sangona.svg',
-    alt: "Le journal d'un cercle affiché sur un téléphone",
+    avancement: 'La première version fonctionne. Elle est en test avant l’ouverture au public.',
+    etat: 'En test',
+    image: '/images/sangona.jpg',
+    alt: 'La galerie de Sangona : des portraits de mode, des poteries, des baskets et des vêtements exposés en grand',
     demo: null,
-    bientot: 'Démo bientôt',
+    bientot: 'Ouverture bientôt',
+  },
+  {
+    nom: 'Agence digitale',
+    type: 'Services aux commerces',
+    phrase:
+      'Une agence de Kolwezi qui aide les commerces du Congo à être vus en ligne et à échanger directement avec leurs clients.',
+    probleme:
+      'Beaucoup de commerces vendent de bons produits, mais leurs pages sont vides ou irrégulières. Le client ne les voit pas, ou ne sait pas comment les joindre.',
+    pourQui: 'Les boutiques, les petits commerces et les professionnels du Congo.',
+    points: [
+      'Des réseaux sociaux tenus régulièrement, avec les vraies photos du commerce.',
+      'Une image soignée : logo, flyers, affiches.',
+      'De la publicité en ligne et un site web, pour ceux qui en ont besoin.',
+      'Le client écrit directement au vendeur, qui garde ses comptes et ses ventes.',
+    ],
+    role:
+      "Fondateur : je définis les services, j'organise le travail et je conçois le site grâce à l'IA. D'autres talents s'ajouteront selon les projets.",
+    teinte: 3,
+    avancement: 'En cours : les services sont définis et le site est en préparation. Le nom de l’agence sera annoncé à l’ouverture.',
+    etat: 'En cours',
+    image: '/images/agence.jpg',
+    alt: 'La page d’accueil du site de l’agence : « Votre commerce mérite d’être vu », avec deux personnes devant un ordinateur',
+    demo: null,
+    bientot: 'Ouverture bientôt',
   },
   {
     nom: 'DOP Idara',
@@ -67,10 +90,10 @@ export const projets = [
       'Des écrans simples, même pour qui n’aime pas les chiffres.',
     ],
     role: 'Chef de projet : la vision, les parcours des utilisateurs et la conception des écrans.',
-    avancement: 'En conception.',
-    etat: 'En conception',
-    image: '/images/dop-idara.svg',
-    alt: "Un tableau de bord de gestion avec des chiffres et un graphique",
+    avancement: 'Les écrans sont dessinés et les premières bases sont construites.',
+    etat: 'En développement',
+    image: '/images/dop-idara.jpg',
+    alt: "L'écran d'accueil de DOP Idara : trésorerie, ventes du jour et graphique, avec des chiffres d'exemple",
     teinte: 2,
     demo: null,
     bientot: null,
