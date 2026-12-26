@@ -103,6 +103,13 @@ const nomLong = nom.length > 14;
       linear-gradient(160deg, #2A1712 0%, var(--nuit-2) 55%, var(--nuit) 100%);
   }
 
+  /* Le dégradé part du bord extérieur : sinon il se répète sous la bordure
+     et dessine une fine ligne d'une autre couleur autour de la carte */
+  .carte[class*='teinte-'] {
+    background-origin: border-box;
+    background-repeat: no-repeat;
+  }
+
   /* La fenêtre, comme un navigateur, avec l'image du projet */
   .fenetre {
     margin: 14px 14px 0;

@@ -68,13 +68,13 @@ const lienWhatsApp = (nom: string) =>
 
   {projets.map((p, i) => !p.lien && (
     <dialog id={`fiche-${i + 1}`} class="fiche" aria-labelledby={`fiche-titre-${i + 1}`}>
+      <button class="fermer" type="button" data-fermer aria-label="Fermer la fiche">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
       <div class="fiche-image">
         <img src={p.image} alt={p.alt} width="640" height="400" loading="lazy" decoding="async" />
-        <button class="fermer" type="button" data-fermer aria-label="Fermer la fiche">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
-        </button>
       </div>
       <div class="fiche-texte">
         <p class="fiche-type">{p.type}</p>
@@ -151,6 +151,7 @@ const lienWhatsApp = (nom: string) =>
     let focusClavier = false;
     let ficheOuverte = false;
     let occupe = false;
+    let tenue = false; // une carte est tenue par le doigt ou la souris : rien ne bouge tout seul
     let ecoule = 0;
     let dernierInstant = 0;
     let boucle = 0;
@@ -161,6 +162,9 @@ const lienWhatsApp = (nom: string) =>
       const avaitLeFocus = cartes.some((c) => c.contains(document.activeElement));
       ordre.forEach((indice, rang) => {
         const carte = cartes[indice];
+        // Aucune carte ne garde le décalage d'un glissement : sinon elle reste coincée sur le côté
+        carte.style.transition = '';
+        carte.style.transform = '';
         carte.classList.remove(...POSITIONS);
         carte.classList.add(POSITIONS[Math.min(rang, POSITIONS.length - 1)]);
         carte.inert = rang !== 0; // seules la carte du dessus et ses boutons sont utilisables
@@ -178,16 +182,16 @@ const lienWhatsApp = (nom: string) =>
       barre.style.transform = 'scaleX(0)';
     }
 
-    function suivant(sens: 'gauche' | 'droite' = 'gauche', parLaPersonne = true) {
+    function suivant(parLaPersonne = true) {
       if (occupe) return;
       occupe = true;
       const carte = dessus();
       carte.style.transition = '';
       carte.style.transform = '';
-      carte.classList.add(`part-${sens}`);
+      carte.classList.add('part-gauche');
       window.setTimeout(() => {
         ordre.push(ordre.shift()!);
-        carte.classList.remove('part-gauche', 'part-droite');
+        carte.classList.remove('part-gauche');
         placer();
         if (parLaPersonne) annoncer();
         occupe = false;
@@ -199,14 +203,14 @@ const lienWhatsApp = (nom: string) =>
       if (occupe) return;
       occupe = true;
       const carte = cartes[ordre[total - 1]];
-      // La dernière carte se place hors du paquet, à droite, sans animation…
+      // La dernière carte se place hors du paquet, à gauche (là d'où elle est partie), sans animation…
       carte.style.transition = 'none';
       carte.classList.remove(...POSITIONS);
-      carte.classList.add('part-droite');
+      carte.classList.add('part-gauche');
       void carte.offsetWidth;
       // … puis revient se poser sur le dessus.
       carte.style.transition = '';
-      carte.classList.remove('part-droite');
+      carte.classList.remove('part-gauche');
       ordre.unshift(ordre.pop()!);
       placer();
       annoncer();
@@ -216,12 +220,12 @@ const lienWhatsApp = (nom: string) =>
 
     // Défilement tout seul, avec la barre de progression
     const peutDefiler = () =>
-      visible && !enPause && !survol && !focusClavier && !ficheOuverte && !document.hidden;
+      visible && !enPause && !tenue && !survol && !focusClavier && !ficheOuverte && !document.hidden;
 
     function avancer(instant: number) {
       ecoule += instant - dernierInstant;
       dernierInstant = instant;
-      if (ecoule >= DUREE) suivant('gauche', false);
+      if (ecoule >= DUREE) suivant(false);
       barre.style.transform = `scaleX(${Math.min(ecoule / DUREE, 1)})`;
       boucle = requestAnimationFrame(avancer);
     }
@@ -281,16 +285,18 @@ const lienWhatsApp = (nom: string) =>
       if (occupe || e.button !== 0 || !dessus().contains(e.target as Node)) return;
       depart = { x: e.clientX, y: e.clientY, id: e.pointerId };
       ecart = 0;
+      tenue = true;
+      actualiser();
     });
 
-    paquet.addEventListener('pointermove', (e) => {
+    window.addEventListener('pointermove', (e) => {
       if (!depart || e.pointerId !== depart.id) return;
       ecart = e.clientX - depart.x;
       const vertical = e.clientY - depart.y;
       const carte = dessus();
       if (!glisse) {
         if (Math.abs(ecart) < 8) return;
-        if (Math.abs(vertical) > Math.abs(ecart)) { depart = null; return; } // on fait défiler la page
+        if (Math.abs(vertical) > Math.abs(ecart)) { relacher(); return; } // on fait défiler la page
         glisse = true;
         try { carte.setPointerCapture(e.pointerId); } catch { /* le glissement marche quand même */ }
         carte.style.transition = 'none';
@@ -298,20 +304,27 @@ const lienWhatsApp = (nom: string) =>
       carte.style.transform = `translateX(${ecart}px) rotate(${ecart / 22}deg)`;
     });
 
-    const lacher = () => {
-      if (!depart) return;
+    function relacher() {
       depart = null;
+      tenue = false;
+      actualiser();
+    }
+
+    const lacher = (e: PointerEvent) => {
+      if (!depart || e.pointerId !== depart.id) return;
+      relacher();
       if (!glisse) return;
-      if (Math.abs(ecart) > 80) {
-        suivant(ecart < 0 ? 'gauche' : 'droite');
-      } else {
+      // Vers la gauche : la carte suivante. Vers la droite : la carte d'avant.
+      if (!occupe && ecart < -60) suivant();
+      else if (!occupe && ecart > 60) precedent();
+      else {
         const carte = dessus();
         carte.style.transition = '';
         carte.style.transform = '';
       }
     };
-    paquet.addEventListener('pointerup', lacher);
-    paquet.addEventListener('pointercancel', lacher);
+    window.addEventListener('pointerup', lacher);
+    window.addEventListener('pointercancel', lacher);
 
     // Après un glissement, le clic qui suit n'ouvre pas la fiche
     paquet.addEventListener('click', (e) => {
@@ -418,10 +431,12 @@ const lienWhatsApp = (nom: string) =>
     opacity: 0;
   }
 
-  :global(.js) .paquet > :global(.part-droite) {
-    z-index: 5;
-    transform: translateX(120%) rotate(16deg);
-    opacity: 0;
+  /* Sur grand écran, elle s'efface vite et tout près : elle ne passe pas sur mon nom */
+  @media (min-width: 900px) {
+    :global(.js) .paquet > :global(.part-gauche) {
+      transform: translateX(-14%) rotate(-5deg) scale(0.96);
+      transition: transform 0.45s var(--courbe), opacity 0.22s ease;
+    }
   }
 
   /* Les commandes sous le paquet */
@@ -583,10 +598,12 @@ const lienWhatsApp = (nom: string) =>
     object-position: 50% 0;
   }
 
+  /* La croix reste visible quand on descend dans la fiche */
   .fermer {
-    position: absolute;
+    position: sticky;
     top: 12px;
-    right: 12px;
+    z-index: 2;
+    margin: 12px 12px -60px auto;
     display: grid;
     place-items: center;
     width: 48px;

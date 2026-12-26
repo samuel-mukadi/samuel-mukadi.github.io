@@ -70,7 +70,8 @@ const groupes = [0, 1, 2];
   /* Le fond derrière le ruban penché : crème en haut, sable en bas */
   .zone {
     overflow: hidden;
-    padding: 28px 0;
+    /* le ruban est penché : plus l'écran est large, plus il lui faut de place, ombre comprise */
+    padding: calc(1.8vw + 22px) 0 calc(1.8vw + 46px);
     background: linear-gradient(var(--creme) 50%, var(--sable) 50%);
   }
 

@@ -342,6 +342,8 @@ const competences = [
   }
 
   .carte {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex: 0 0 var(--l);
     flex-direction: column;
@@ -353,7 +355,24 @@ const competences = [
     color: var(--texte-clair);
     scroll-snap-align: center;
     scroll-snap-stop: always;
-    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    transition: border-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Le rouge est une couche posée sur le fond sombre, qui apparaît et disparaît :
+     la carte garde toujours son fond, même en plein glissement */
+  .carte::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(165deg, var(--rouge) 0%, var(--rouge-fonce) 100%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  :global(.js) .carte.active::before {
+    opacity: 1;
   }
 
   :global(.js) .carte {
@@ -362,10 +381,8 @@ const competences = [
   }
 
   :global(.js) .carte.active {
-    position: relative;
     z-index: 1;
     border-color: transparent;
-    background: linear-gradient(165deg, var(--rouge) 0%, var(--rouge-fonce) 100%);
     box-shadow: 0 26px 50px -22px rgba(198, 40, 40, 0.75);
     color: #fff;
     cursor: grab;
