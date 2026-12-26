@@ -1,4 +1,4 @@
-// Les 4 projets montrés dans le portfolio (le premier est la carte du dessus).
+// Les 5 projets montrés dans le portfolio (le premier est la carte du dessus).
 // Une carte par projet : nom, genre de projet, l'état, une image, sa teinte (1 à 4).
 // La fiche complète (bouton fléché) : une phrase, puis le problème, pour qui, ce que ça change,
 // mon rôle et où on en est.
@@ -49,6 +49,30 @@ export const projets = [
     etat: 'En test',
     image: '/images/sangona.jpg',
     alt: 'La galerie de Sangona : des portraits de mode, des poteries, des baskets et des vêtements exposés en grand',
+    demo: null,
+    bientot: 'Ouverture bientôt',
+  },
+  {
+    nom: 'Agence digitale',
+    type: 'Services aux commerces',
+    phrase:
+      'Une agence de Kolwezi qui aide les commerces du Congo à être vus en ligne et à échanger directement avec leurs clients.',
+    probleme:
+      'Beaucoup de commerces vendent de bons produits, mais leurs pages sont vides ou irrégulières. Le client ne les voit pas, ou ne sait pas comment les joindre.',
+    pourQui: 'Les boutiques, les petits commerces et les professionnels du Congo.',
+    points: [
+      'Des réseaux sociaux tenus régulièrement, avec les vraies photos du commerce.',
+      'Une image soignée : logo, flyers, affiches.',
+      'De la publicité en ligne et un site web, pour ceux qui en ont besoin.',
+      'Le client écrit directement au vendeur, qui garde ses comptes et ses ventes.',
+    ],
+    role:
+      "Fondateur : je définis les services, j'organise le travail et je conçois le site grâce à l'IA. D'autres talents s'ajouteront selon les projets.",
+    teinte: 3,
+    avancement: 'En cours : les services sont définis et le site est en préparation. Le nom de l’agence sera annoncé à l’ouverture.',
+    etat: 'En cours',
+    image: '/images/agence.jpg',
+    alt: 'La page d’accueil du site de l’agence : « Votre commerce mérite d’être vu », avec deux personnes devant un ordinateur',
     demo: null,
     bientot: 'Ouverture bientôt',
   },

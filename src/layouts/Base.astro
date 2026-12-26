@@ -13,7 +13,7 @@ const { titre, description } = Astro.props;
 const adresse = new URL(Astro.url.pathname, Astro.site);
 // L'image d'aperçu (1200 × 630) : refaite avec « node outils/fabriquer-image-apercu.mjs ».
 // Le « ?v=2 » oblige WhatsApp à reprendre la nouvelle image : l'augmenter à chaque changement.
-const imageApercu = new URL('/og-image.jpg?v=5', Astro.site);
+const imageApercu = new URL('/og-image.jpg?v=6', Astro.site);
 // Seules adresses extérieures autorisées : la base des avis (Firestore) et le messager
 // qui m'envoie par e-mail les nouveaux avis et les messages du Contact (Web3Forms),
 // chacune seulement si elle est réglée.
